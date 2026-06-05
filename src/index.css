@@ -5,6 +5,50 @@
   box-sizing: border-box;
 }
 
+/* ── Theme CSS Variables ────────────────────────── */
+:root {
+  /* Brand anchors */
+  --clr-brand-navy:      #1e2a4d;
+  --clr-brand-crimson:   #7c0a02;
+  --clr-brand-gold:      #ffd700;
+  --clr-brand-blue:      #2563eb;
+
+  /* Surfaces — navy-tinted cool & amber warm */
+  --clr-bg:              #f8fafc;
+  --clr-surface:         #ffffff;
+  --clr-surface-2:       #f1f5f9;
+  --clr-surface-cool:    #eef3ff;   /* very light navy tint — About, Projects */
+  --clr-surface-cool-2:  #e8effe;   /* slightly deeper cool — Projects alt   */
+  --clr-surface-warm:    #fefce8;   /* very light amber tint — Experience, Contact */
+  --clr-surface-accent:  #eef3ff;   /* alias kept for component compatibility */
+
+  /* Text */
+  --clr-text:            #1e293b;
+  --clr-text-2:          #374151;
+  --clr-text-muted:      #64748b;
+  --clr-text-on-card:    #1e3a8a;   /* navy-blue instead of purple-blue */
+
+  /* Borders */
+  --clr-border:          #e2e8f0;
+  --clr-border-accent:   #c7d7fe;   /* navy-tinted border */
+}
+
+[data-theme="dark"] {
+  --clr-bg:              #0f172a;
+  --clr-surface:         #1e293b;
+  --clr-surface-2:       #263347;
+  --clr-surface-cool:    #1a2644;
+  --clr-surface-cool-2:  #162038;
+  --clr-surface-warm:    #1c180a;
+  --clr-surface-accent:  #1a2644;
+  --clr-text:            #e2e8f0;
+  --clr-text-2:          #cbd5e1;
+  --clr-text-muted:      #94a3b8;
+  --clr-text-on-card:    #93c5fd;
+  --clr-border:          #334155;
+  --clr-border-accent:   #2d3f6e;
+}
+
 body {
   margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
@@ -12,8 +56,10 @@ body {
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  color: #1f2937;
+  color: var(--clr-text);
+  background: var(--clr-bg);
   line-height: 1.6;
+  transition: background 0.3s ease, color 0.3s ease;
 }
 
 html {

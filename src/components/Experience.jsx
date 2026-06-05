@@ -1,10 +1,12 @@
 import React from 'react';
 import './Experience.css';
 import { FaBuilding, FaMapMarkerAlt, FaStar, FaBriefcase, FaMedal, FaLaptopCode, FaChartLine } from 'react-icons/fa';
+import useScrollAnimation from '../utils/useScrollAnimation';
 
 const Experience = () => {
+  const [ref, isVisible] = useScrollAnimation();
   return (
-    <section className="experience-section" id="experience">
+    <section className={`experience-section${isVisible ? ' in-view' : ''}`} ref={ref} id="experience">
       <div className="experience-container">
         <h2>
           <FaBriefcase style={{marginRight: '10px', verticalAlign: 'middle', color: '#2563eb'}} />
@@ -22,16 +24,16 @@ const Experience = () => {
               </h3>
               <p className="date-range">
                 <FaMapMarkerAlt style={{marginRight: '6px', verticalAlign: 'middle', color: '#60a5fa'}} />
-                September 2024 - Present | Los Angeles, CA
+                2025 - Present | Los Angeles, CA
               </p>
             </div>
           </div>
           <div className="featured-achievements">
             <ul>
-              <li><FaStar style={{marginRight: '6px', color: '#2563eb', verticalAlign: 'middle'}} />Sales Consultant: Consulting with homeowners on solar energy solutions and energy efficiency</li>
-              <li><FaLaptopCode style={{marginRight: '6px', color: '#2563eb', verticalAlign: 'middle'}} />Developed custom web applications to optimize sales prospecting and workflow management</li>
-              <li><FaMedal style={{marginRight: '6px', color: '#2563eb', verticalAlign: 'middle'}} />Leveraged technical expertise to explain complex solar technology and financial products</li>
-              <li><FaChartLine style={{marginRight: '6px', color: '#2563eb', verticalAlign: 'middle'}} />Built strong client relationships through consultative sales approach</li>
+              <li><FaStar style={{marginRight: '6px', color: '#2563eb', verticalAlign: 'middle'}} />Sales Consultant: Established 35+ customer accounts with 73% conversion rate, delivering consultations on solar energy solutions and energy efficiency</li>
+              <li><FaLaptopCode style={{marginRight: '6px', color: '#2563eb', verticalAlign: 'middle'}} />Developed custom web applications to optimize sales prospecting and workflow management, improving team productivity</li>
+              <li><FaMedal style={{marginRight: '6px', color: '#2563eb', verticalAlign: 'middle'}} />Secured 12+ solar installations, leveraging technical expertise to explain complex solar technology and financial products</li>
+              <li><FaChartLine style={{marginRight: '6px', color: '#2563eb', verticalAlign: 'middle'}} />Built strong client relationships through consultative sales approach, focusing on long-term customer satisfaction</li>
             </ul>
           </div>
         </div>

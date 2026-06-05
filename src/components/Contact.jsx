@@ -1,12 +1,15 @@
 import React from 'react';
 import './Contact.css';
 import { FaEnvelope, FaLinkedin, FaGithub, FaPhone } from 'react-icons/fa';
+import useScrollAnimation from '../utils/useScrollAnimation';
 
 const Contact = () => {
+  const [ref, isVisible] = useScrollAnimation();
   return (
-    <section className="contact-section" id="contact" aria-labelledby="contact-heading">
+    <section className={`contact-section${isVisible ? ' in-view' : ''}`} ref={ref} id="contact" aria-labelledby="contact-heading">
       <h2 id="contact-heading"><FaEnvelope style={{marginRight: '10px', verticalAlign: 'middle'}} />Contact</h2>
       <p tabIndex="0">Feel free to reach out for opportunities, collaborations, or questions.</p>
+      <p className="contact-cta" tabIndex="0">Open to software sales and solutions consultant roles in tech.</p>
       <div className="contact-list" role="list">
         <a href="mailto:santiago.nicholas.a@gmail.com" className="contact-item" aria-label="Email: santiago.nicholas.a@gmail.com" role="listitem" tabIndex="0">
           <FaEnvelope aria-hidden="true" /> <span>santiago.nicholas.a@gmail.com</span>

@@ -3,12 +3,15 @@
   position: sticky;
   top: 0;
   z-index: 100;
-  background: #fff;
-  border-bottom: 1px solid #e5e7eb;
+  background: var(--clr-surface);
+  border-bottom: 1px solid var(--clr-border);
+  border-bottom: none;
+  box-shadow: 0 2px 0 0 var(--clr-border), 0 3px 0 0 rgba(255,215,0,0.45);
   padding: 1.25rem 2.5rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  transition: background 0.3s ease, box-shadow 0.3s ease;
 }
 
 .header-logo {
@@ -23,6 +26,34 @@
   gap: 2rem;
 }
 
+.theme-toggle {
+  background: none;
+  border: 1.5px solid var(--clr-border);
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 1.1rem;
+  color: #2563eb;
+  padding: 0.4rem 0.75rem;
+  display: flex;
+  align-items: center;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.theme-toggle:hover {
+  background: var(--clr-surface-accent);
+  border-color: #2563eb;
+}
+
+[data-theme="dark"] .theme-toggle {
+  color: #ffd700;
+  border-color: var(--clr-border);
+}
+
+[data-theme="dark"] .theme-toggle:hover {
+  background: var(--clr-surface-accent);
+  border-color: #ffd700;
+}
+
 .menu-toggle {
   display: none;
 }
@@ -32,7 +63,7 @@
 }
 
 .header-nav a {
-  color: #1e293b;
+  color: var(--clr-text);
   font-size: 1.08rem;
   font-weight: 600;
   text-decoration: none;
@@ -43,21 +74,28 @@
 
 .header-nav a:hover,
 .header-nav a.active {
-  background: #e0e7ff;
+  background: var(--clr-surface-accent);
   color: #2563eb;
 }
 
 @media (max-width: 900px) {
   .header {
     padding: 1rem 1rem;
-    flex-direction: column;
+    flex-direction: row;
     gap: 1rem;
+    flex-wrap: wrap;
   }
   .header-nav {
     display: none;
   }
+  .theme-toggle {
+    order: 2;
+    font-size: 1rem;
+    padding: 0.35rem 0.65rem;
+  }
   .menu-toggle {
     display: block;
+    order: 3;
     background: none;
     border: none;
     cursor: pointer;
@@ -72,7 +110,7 @@
   .menu-toggle:active,
   .menu-toggle:focus {
     color: #ffd600;
-    background: #e0e7ff;
+    background: var(--clr-surface-accent);
   }
 
   .menu-toggle svg {
@@ -87,7 +125,7 @@
     top: 100%;
     left: 0;
     width: 100%;
-    background: #fff;
+    background: var(--clr-surface);
     box-shadow: 0 4px 24px rgba(37,99,235,0.10);
     padding: 1.5rem 0;
     gap: 1.5rem;
@@ -102,8 +140,9 @@
     border-radius: 999px;
     transition: background 0.2s, color 0.2s;
   }
-  .mobile-nav a:hover {
-    background: #e0e7ff;
+  .mobile-nav a:hover,
+  .mobile-nav a.active {
+    background: var(--clr-surface-accent);
     color: #1e293b;
   }
 }

@@ -1,8 +1,10 @@
 import React from 'react';
 import './About.css';
 import { FaUser, FaLaptopCode, FaChartLine, FaMedal } from 'react-icons/fa';
+import useScrollAnimation from '../utils/useScrollAnimation';
 
 const About = () => {
+  const [ref, isVisible] = useScrollAnimation();
   const technicalSkills = [
     'React.js',
     'Node.js',
@@ -33,7 +35,7 @@ const About = () => {
   ];
 
   return (
-    <section className="about-section" id="about">
+    <section className={`about-section${isVisible ? ' in-view' : ''}`} ref={ref} id="about">
       <div className="about-container">
         <h2>
           <FaUser style={{marginRight: '10px', verticalAlign: 'middle', color: '#2563eb'}} />
@@ -43,7 +45,7 @@ const About = () => {
           <div className="about-story creative-bg">
             <p>
               After 10 years of leadership in the United States Marine Corps, I transitioned into 
-              technology and sales. Currently a Sales Consultant at Sunrun since September 2024, 
+              technology and sales. Currently a Sales Consultant at Sunrun since 2024,
               I leverage my full-stack development skills to build practical web applications that 
               solve real business problems and streamline workflows.
             </p>

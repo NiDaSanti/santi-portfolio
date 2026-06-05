@@ -1,8 +1,9 @@
 /* Experience Section - Featured + Timeline */
 .experience-section {
   padding: 6rem 2.5rem;
-  background: linear-gradient(120deg, #fffde7 60%, #e0e7ff 100%);
+  background: linear-gradient(135deg, var(--clr-surface-warm) 0%, var(--clr-bg) 100%);
   position: relative;
+  transition: background 0.3s ease;
 }
 
 .experience-container {
@@ -22,12 +23,14 @@
   align-items: center;
   justify-content: center;
   gap: 10px;
-  animation: fadeInDown 1s ease;
+  opacity: 0;
+  transform: translateY(-30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
 }
 
 /* Featured Current Experience (Sunrun) */
 .featured-experience {
-  background: #fff;
+  background: var(--clr-surface);
   border: 3px solid #ffd600;
   border-radius: 20px;
   padding: 3rem 2.5rem;
@@ -35,7 +38,10 @@
   box-shadow: 0 8px 32px rgba(255,214,0,0.18);
   position: relative;
   z-index: 1;
-  animation: fadeInUp 1.2s ease;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease, background 0.3s ease;
+  transition-delay: 0.15s;
 }
 
 .featured-header {
@@ -79,7 +85,7 @@
 }
 
 .featured-achievements li {
-  color: #1e40af;
+  color: var(--clr-text-on-card);
   font-size: 1.0625rem;
   line-height: 1.7;
   padding-left: 1.5rem;
@@ -122,14 +128,19 @@
 
 /* Tech Experience */
 .timeline-item.tech {
-  background: #fff;
+  background: var(--clr-surface);
   border-radius: 20px;
   border: 3px solid #2563eb;
   box-shadow: 0 4px 24px rgba(37,99,235,0.18);
-  padding: 7px;
+  padding: 1.5rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5rem;
   position: relative;
   z-index: 1;
-  animation: fadeInUp 1.3s ease;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease, background 0.3s ease;
 }
 
 .timeline-item.tech h4 {
@@ -149,10 +160,15 @@
   border-radius: 20px;
   border: 3px solid #ffd700;
   box-shadow: 0 4px 24px rgba(124,10,2,0.18);
+  padding: 1.5rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5rem;
   position: relative;
-  padding: 7px;
   z-index: 1;
-  animation: fadeInUp 1.3s ease;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
 }
 
 .timeline-item.usmc h4 {
@@ -186,7 +202,7 @@
 
 .timeline-content h4 {
   font-size: 1.25rem;
-  color: #1e40af;
+  color: var(--clr-text-on-card);
   margin-bottom: 0.25rem;
   font-weight: 900;
   display: flex;
@@ -203,20 +219,49 @@
 
 .timeline-content .dates {
   font-size: 0.9375rem;
-  color: #6b7280;
+  color: var(--clr-text-muted);
   margin-bottom: 0.75rem;
 }
 
 .timeline-content .description {
   font-size: 1rem;
-  color: #1e40af;
+  color: var(--clr-text-on-card);
   line-height: 1.6;
   font-weight: 500;
 }
 
 .timeline-item.tech .timeline-content,
 .timeline-item.usmc .timeline-content {
-  padding: 7px 0;
+  padding: 0;
+}
+
+/* Scroll-triggered: reveal when section has .in-view */
+.experience-section.in-view h2 {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.experience-section.in-view .featured-experience {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.experience-section.in-view .timeline-item:nth-child(1) {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.3s;
+}
+
+.experience-section.in-view .timeline-item:nth-child(2) {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.5s;
+}
+
+.experience-section.in-view .timeline-item:nth-child(3) {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.7s;
 }
 
 @keyframes fadeInDown {
@@ -266,6 +311,19 @@
     flex-direction: column;
     padding: 1.5rem;
     border-radius: 10px;
+  }
+
+  .timeline-item.tech,
+  .timeline-item.usmc {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 1.5rem;
+  }
+
+  .timeline-item.tech .timeline-content h4,
+  .timeline-item.usmc .timeline-content h4 {
+    justify-content: center;
   }
 
   .timeline-logo {

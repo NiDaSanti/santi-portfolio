@@ -5,6 +5,8 @@ import About from '../components/About';
 import Experience from '../components/Experience';
 import Projects from '../components/Projects';
 import Contact from '../components/Contact';
+import Footer from '../components/Footer';
+import ScrollToTop from '../components/ScrollToTop';
 
 const Dashboard = () => {
   return(
@@ -15,6 +17,8 @@ const Dashboard = () => {
       <Experience />
       <Projects />
       <Contact />
+      <Footer />
+      <ScrollToTop />
     </>
   )
 }

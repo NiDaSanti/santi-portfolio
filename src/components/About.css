@@ -1,8 +1,9 @@
 /* About Section - Simple & Professional */
 .about-section {
   padding: 5rem 2rem;
-  background: linear-gradient(120deg, #e0e7ff 60%, #f9fafb 100%);
+  background: linear-gradient(135deg, var(--clr-surface-cool) 0%, var(--clr-bg) 100%);
   position: relative;
+  transition: background 0.3s ease;
 }
 
 .about-container {
@@ -23,7 +24,9 @@
   align-items: center;
   justify-content: center;
   gap: 10px;
-  animation: fadeInDown 1s ease;
+  opacity: 0;
+  transform: translateY(-30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
 }
 
 .about-content {
@@ -34,14 +37,17 @@
 
 /* Story Section */
  .about-story {
-  background: #f3f4f6;
+  background: var(--clr-surface-2);
   padding: 2.5rem;
   border-radius: 16px;
-  border: 1px solid #dbeafe;
-  box-shadow: 0 4px 24px rgba(37,99,235,0.08);
+  border: 1px solid var(--clr-border-accent);
+  box-shadow: 0 4px 24px rgba(30,42,77,0.08);
   position: relative;
   z-index: 1;
-  animation: fadeInUp 1.2s ease;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease, background 0.3s ease;
+  transition-delay: 0.15s;
  }
 
 /* Creative background accent for story card */
@@ -61,7 +67,7 @@
 .about-story p {
   font-size: 1.125rem;
   line-height: 1.8;
-  color: #374151;
+  color: var(--clr-text-2);
   margin-bottom: 1rem;
 }
 
@@ -77,14 +83,45 @@
 }
 
 .skill-category {
-  background: #e0e7ff;
+  background: var(--clr-surface-cool);
   padding: 2rem;
   border-radius: 16px;
-  border: 1px solid #dbeafe;
-  box-shadow: 0 2px 12px rgba(37,99,235,0.06);
+  border: 1px solid var(--clr-border-accent);
+  box-shadow: 0 2px 12px rgba(30,42,77,0.06);
   position: relative;
   z-index: 1;
-  animation: fadeInUp 1.3s ease;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease, background 0.3s ease;
+}
+
+/* Scroll-triggered: reveal when section has .in-view */
+.about-section.in-view h2 {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.about-section.in-view .about-story {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.about-section.in-view .skill-category:nth-child(1) {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.3s;
+}
+
+.about-section.in-view .skill-category:nth-child(2) {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.45s;
+}
+
+.about-section.in-view .skill-category:nth-child(3) {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.6s;
 }
 
 .skill-category h3 {
@@ -107,7 +144,7 @@
 
 .skill-tag {
   color: #2563eb;
-  background: #f9fafb;
+  background: var(--clr-bg);
   padding: 0.5rem 1rem;
   font-size: 1rem;
   border-radius: 999px;
