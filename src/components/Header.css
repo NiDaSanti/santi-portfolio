@@ -143,6 +143,6 @@
   .mobile-nav a:hover,
   .mobile-nav a.active {
     background: var(--clr-surface-accent);
-    color: #1e293b;
+    color: var(--clr-text);
   }
 }

@@ -255,6 +255,10 @@
   gap: 0.7rem;
 }
 
+[data-theme="dark"] .resume-section {
+  background: linear-gradient(135deg, #1e293b 80%, #1e2a4d 100%);
+  color: var(--clr-text);
+}
 
 .resume-section h3 {
   margin-bottom: 0.3rem;
@@ -267,12 +271,15 @@
   text-align: left;
 }
 
-
 .resume-section p {
   color: #374151;
   margin-bottom: 0.5rem;
   font-size: 0.97rem;
   text-align: left;
+}
+
+[data-theme="dark"] .resume-section p {
+  color: var(--clr-text-muted, #94a3b8);
 }
 
 .resume-btn {

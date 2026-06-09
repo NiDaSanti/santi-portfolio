@@ -1,145 +1,130 @@
-import React from 'react';
+import React, { useState } from 'react';
 import './Experience.css';
-import { FaBuilding, FaMapMarkerAlt, FaStar, FaBriefcase, FaMedal, FaLaptopCode, FaChartLine } from 'react-icons/fa';
+import { FaMapMarkerAlt, FaStar, FaBriefcase, FaMedal, FaLaptopCode, FaChartLine } from 'react-icons/fa';
 import useScrollAnimation from '../utils/useScrollAnimation';
 
+const jobs = [
+  {
+    id: 'sunrun',
+    company: 'Sunrun',
+    logo: '/logos/sunrun.png',
+    role: 'Sales Consultant',
+    dates: '2025 – Present',
+    location: 'Los Angeles, CA',
+    type: 'sales',
+    bullets: [
+      { icon: <FaStar />,      text: 'Established 35+ customer accounts with 73% conversion rate, delivering consultations on solar energy solutions and energy efficiency' },
+      { icon: <FaLaptopCode />, text: 'Developed custom web applications to optimize sales prospecting and workflow management, improving team productivity' },
+      { icon: <FaMedal />,      text: 'Secured 12+ solar installations, leveraging technical expertise to explain complex solar technology and financial products' },
+      { icon: <FaChartLine />,  text: 'Built strong client relationships through consultative sales approach, focusing on long-term customer satisfaction' },
+    ],
+  },
+  {
+    id: 'google',
+    company: 'Google (via Adecco)',
+    logo: '/logos/google.png',
+    role: 'Web Developer — Ads Quality Admin',
+    dates: '2021 – 2022',
+    location: 'Los Angeles, CA',
+    type: 'tech',
+    bullets: [
+      { icon: <FaStar />,      text: 'Enhanced advertising quality through data analysis and reporting' },
+      { icon: <FaLaptopCode />, text: 'Implemented automated language locale validation system using Google Apps Script' },
+      { icon: <FaChartLine />,  text: 'Improved productivity and data accuracy for advertising operations' },
+    ],
+  },
+  {
+    id: 'ctd',
+    company: 'Code The Dream',
+    logo: '/logos/code-the-dream.png',
+    role: 'Front-End Developer Intern',
+    dates: '2019 – 2021',
+    location: 'Durham, NC',
+    type: 'tech',
+    bullets: [
+      { icon: <FaLaptopCode />, text: 'Designed wireframes and landing pages to enhance user interface' },
+      { icon: <FaLaptopCode />, text: 'Developed internal web application for personnel and project management using React.js and Airtable' },
+      { icon: <FaLaptopCode />, text: 'Delivered mobile app used by client organization for daily operations' },
+    ],
+  },
+  {
+    id: 'usmc',
+    company: 'United States Marine Corps',
+    logo: '/logos/usmc.png',
+    role: 'Recruiter · Supply Manager · Operations Manager',
+    dates: '2007 – 2016',
+    location: '',
+    type: 'military',
+    bullets: [
+      { icon: <FaMedal />, text: 'Mentored new and potential employees, represented USMC in community outreach' },
+      { icon: <FaMedal />, text: 'Managed supply and operations, maintained unit readiness and accountability' },
+      { icon: <FaMedal />, text: 'Led training and planning for company of 120+ Marines' },
+      { icon: <FaMedal />, text: 'Managed professional growth, counseling, and evaluation of personnel' },
+    ],
+  },
+];
+
 const Experience = () => {
+  const [activeId, setActiveId] = useState('sunrun');
   const [ref, isVisible] = useScrollAnimation();
+
+  const active = jobs.find(j => j.id === activeId);
+
   return (
     <section className={`experience-section${isVisible ? ' in-view' : ''}`} ref={ref} id="experience">
       <div className="experience-container">
+
         <h2>
-          <FaBriefcase style={{marginRight: '10px', verticalAlign: 'middle', color: '#2563eb'}} />
+          <FaBriefcase style={{ marginRight: '10px', verticalAlign: 'middle', color: '#2563eb' }} />
           Experience
         </h2>
 
-        {/* Sunrun - Featured Current Organization */}
-        <div className="featured-experience creative-bg">
-          <div className="featured-header">
-            <img src="/logos/sunrun.png" alt="Sunrun" className="featured-logo" />
-            <div className="featured-info">
-              <h3>
-                <FaBuilding style={{marginRight: '8px', verticalAlign: 'middle', color: '#2563eb'}} />
-                Sunrun
-              </h3>
-              <p className="date-range">
-                <FaMapMarkerAlt style={{marginRight: '6px', verticalAlign: 'middle', color: '#60a5fa'}} />
-                2025 - Present | Los Angeles, CA
-              </p>
+        <div className="exp-layout">
+
+          {/* ── Left Rail ── */}
+          <nav className="exp-rail" aria-label="Experience navigation">
+            {jobs.map(job => (
+              <button
+                key={job.id}
+                className={`exp-rail-item exp-rail-item--${job.type}${activeId === job.id ? ' active' : ''}`}
+                onClick={() => setActiveId(job.id)}
+                aria-pressed={activeId === job.id}
+              >
+                <img src={job.logo} alt={job.company} className="exp-rail-logo" />
+                <div className="exp-rail-meta">
+                  <span className="exp-rail-company">{job.company}</span>
+                  <span className="exp-rail-dates">{job.dates}</span>
+                </div>
+              </button>
+            ))}
+          </nav>
+
+          {/* ── Content Panel ── */}
+          <div className={`exp-panel exp-panel--${active.type}`} key={active.id}>
+            <div className="exp-panel-header">
+              <img src={active.logo} alt={active.company} className="exp-panel-logo" />
+              <div>
+                <h3 className="exp-panel-company">{active.company}</h3>
+                <p className="exp-panel-role">{active.role}</p>
+                <p className="exp-panel-dates">
+                  {active.location && (
+                    <><FaMapMarkerAlt style={{ marginRight: '5px', verticalAlign: 'middle' }} />{active.location} &nbsp;·&nbsp; </>
+                  )}
+                  {active.dates}
+                </p>
+              </div>
             </div>
-          </div>
-          <div className="featured-achievements">
-            <ul>
-              <li><FaStar style={{marginRight: '6px', color: '#2563eb', verticalAlign: 'middle'}} />Sales Consultant: Established 35+ customer accounts with 73% conversion rate, delivering consultations on solar energy solutions and energy efficiency</li>
-              <li><FaLaptopCode style={{marginRight: '6px', color: '#2563eb', verticalAlign: 'middle'}} />Developed custom web applications to optimize sales prospecting and workflow management, improving team productivity</li>
-              <li><FaMedal style={{marginRight: '6px', color: '#2563eb', verticalAlign: 'middle'}} />Secured 12+ solar installations, leveraging technical expertise to explain complex solar technology and financial products</li>
-              <li><FaChartLine style={{marginRight: '6px', color: '#2563eb', verticalAlign: 'middle'}} />Built strong client relationships through consultative sales approach, focusing on long-term customer satisfaction</li>
+            <ul className="exp-panel-bullets">
+              {active.bullets.map((b, i) => (
+                <li key={i}>
+                  <span className="exp-bullet-icon">{b.icon}</span>
+                  {b.text}
+                </li>
+              ))}
             </ul>
           </div>
+
         </div>
-
-        {/* Previous Experience Grouped by Organization */}
-        <div className="previous-experience">
-          <h3 className="previous-title">
-            <FaBriefcase style={{marginRight: '8px', verticalAlign: 'middle', color: '#2563eb'}} />
-            Previous Experience
-          </h3>
-          <div className="timeline">
-            {/* Chepe Demo and Trash Haul */}
-            {/* <div className="timeline-item">
-              <img src="/logos/chepe.png" alt="Chepe Demo" className="timeline-logo" />
-              <div className="timeline-content">
-                <h4>Chepe Demo and Trash Haul</h4>
-                <p className="dates">2022 - Present | Los Angeles, CA</p>
-                <p className="description">
-                  Roles: Software Developer, Laborer
-                  <br />
-                  • Designed and developed website and mobile app for tracking customer records and service routes
-                  <br />
-                  • Provided training and support to staff, improving operational efficiency and data accuracy
-                  <br />
-                  • Maintained and updated web applications as needed
-                  <br />
-                  • Performed daily trash and debris collection, assisted in route planning, and customer data entry
-                </p>
-              </div>
-            </div> */}
-
-            {/* Google (via Adecco) */}
-            <div className="timeline-item tech">
-              <img src="/logos/google.png" alt="Google" className="timeline-logo" />
-              <div className="timeline-content">
-                <h4>
-                  <FaBuilding style={{marginRight: '6px', verticalAlign: 'middle', color: '#2563eb'}} />
-                  Google (via Adecco)
-                </h4>
-                <p className="dates">
-                  <FaMapMarkerAlt style={{marginRight: '6px', verticalAlign: 'middle', color: '#60a5fa'}} />
-                  2021 - 2022 | Los Angeles, CA
-                </p>
-                <p className="description">
-                  Roles: Web Developer (Ads Quality Admin)
-                  <br />
-                  <FaStar style={{marginRight: '4px', color: '#2563eb', verticalAlign: 'middle'}} /> Enhanced advertising quality through data analysis and reporting
-                  <br />
-                  <FaLaptopCode style={{marginRight: '4px', color: '#2563eb', verticalAlign: 'middle'}} /> Implemented automated language locale validation system using Google Apps Script
-                  <br />
-                  <FaChartLine style={{marginRight: '4px', color: '#2563eb', verticalAlign: 'middle'}} /> Improved productivity and data accuracy for advertising operations
-                </p>
-              </div>
-            </div>
-
-            {/* Code The Dream */}
-            <div className="timeline-item tech">
-              <img src="/logos/code-the-dream.png" alt="Code The Dream" className="timeline-logo" />
-              <div className="timeline-content">
-                <h4>
-                  <FaBuilding style={{marginRight: '6px', verticalAlign: 'middle', color: '#2563eb'}} />
-                  Code The Dream
-                </h4>
-                <p className="dates">
-                  <FaMapMarkerAlt style={{marginRight: '6px', verticalAlign: 'middle', color: '#60a5fa'}} />
-                  2019 - 2021 | Durham, NC
-                </p>
-                <p className="description">
-                  Roles: Front-End Developer Intern
-                  <br />
-                  <FaLaptopCode style={{marginRight: '4px', color: '#2563eb', verticalAlign: 'middle'}} /> Designed wireframes and landing pages to enhance user interface
-                  <br />
-                  <FaLaptopCode style={{marginRight: '4px', color: '#2563eb', verticalAlign: 'middle'}} /> Developed internal web application for personnel and project management using React.js and Airtable
-                  <br />
-                  <FaLaptopCode style={{marginRight: '4px', color: '#2563eb', verticalAlign: 'middle'}} /> Delivered mobile app used by client organization for daily operations
-                </p>
-              </div>
-            </div>
-
-            {/* United States Marine Corps */}
-            <div className="timeline-item usmc">
-              <img src="/logos/usmc.png" alt="USMC" className="timeline-logo" />
-              <div className="timeline-content">
-                <h4>
-                  <FaMedal style={{marginRight: '6px', verticalAlign: 'middle', color: '#ffd700'}} />
-                  United States Marine Corps
-                </h4>
-                <p className="dates">
-                  2007 - 2016
-                </p>
-                <p className="description">
-                  Roles: Recruiter, Supply Manager, Operations Manager
-                  <br />
-                  <FaMedal style={{marginRight: '4px', color: '#ffd700', verticalAlign: 'middle'}} /> Mentored new and potential employees, represented USMC in community outreach
-                  <br />
-                  <FaMedal style={{marginRight: '4px', color: '#ffd700', verticalAlign: 'middle'}} /> Managed supply and operations, maintained unit readiness and accountability
-                  <br />
-                  <FaMedal style={{marginRight: '4px', color: '#ffd700', verticalAlign: 'middle'}} /> Led training and planning for company of 120+ Marines
-                  <br />
-                  <FaMedal style={{marginRight: '4px', color: '#ffd700', verticalAlign: 'middle'}} /> Managed professional growth, counseling, and evaluation of personnel
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-
       </div>
     </section>
   );

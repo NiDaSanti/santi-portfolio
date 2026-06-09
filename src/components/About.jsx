@@ -3,101 +3,75 @@ import './About.css';
 import { FaUser, FaLaptopCode, FaChartLine, FaMedal } from 'react-icons/fa';
 import useScrollAnimation from '../utils/useScrollAnimation';
 
+const pillars = [
+  {
+    id: 'developer',
+    icon: <FaLaptopCode />,
+    label: 'Developer',
+    pitch: 'Building clear, useful products people actually use.',
+    accent: 'blue',
+    skills: ['React.js', 'Node.js', 'JavaScript', 'Express.js', 'Python', 'REST APIs', 'MongoDB', 'SQL'],
+  },
+  {
+    id: 'consultant',
+    icon: <FaChartLine />,
+    label: 'Solutions Consultant',
+    pitch: 'Translating complex technology into clear customer decisions.',
+    accent: 'gold',
+    skills: ['Solar Sales', 'Consultative Selling', 'CRM & Pipelines', 'Client Relations', 'Process Optimization', 'Technical Products'],
+  },
+  {
+    id: 'leader',
+    icon: <FaMedal />,
+    label: 'Leader',
+    pitch: 'Disciplined execution and team ownership under pressure.',
+    accent: 'crimson',
+    skills: ['Team Leadership', 'Operations Management', 'Mentorship', 'Strategic Planning', 'Training & Development', 'Problem Solving'],
+  },
+];
+
 const About = () => {
   const [ref, isVisible] = useScrollAnimation();
-  const technicalSkills = [
-    'React.js',
-    'Node.js',
-    'JavaScript',
-    'MongoDB',
-    'Express.js',
-    'Python',
-    'SQL',
-    'REST APIs'
-  ];
-
-  const businessSkills = [
-    'Solar Sales',
-    'Client Relations',
-    'Data Analysis',
-    'Process Optimization',
-    'Training & Support',
-    'Technical Products'
-  ];
-
-  const leadershipSkills = [
-    'Team Leadership',
-    'Operations Management',
-    'Problem Solving',
-    'Time Management',
-    'Mentorship',
-    'Strategic Planning'
-  ];
 
   return (
     <section className={`about-section${isVisible ? ' in-view' : ''}`} ref={ref} id="about">
       <div className="about-container">
         <h2>
-          <FaUser style={{marginRight: '10px', verticalAlign: 'middle', color: '#2563eb'}} />
+          <FaUser style={{ marginRight: '10px', verticalAlign: 'middle', color: '#2563eb' }} />
           About Me
         </h2>
-        <div className="about-content">
-          <div className="about-story creative-bg">
-            <p>
-              After 10 years of leadership in the United States Marine Corps, I transitioned into 
-              technology and sales. Currently a Sales Consultant at Sunrun since 2024,
-              I leverage my full-stack development skills to build practical web applications that 
-              solve real business problems and streamline workflows.
-            </p>
-            <p>
-              I bring a unique combination of hands-on software development, proven sales performance, 
-              and military-honed leadership to every challenge.
-            </p>
-          </div>
-          <div className="skills-grid">
-            <div className="skill-category">
-              <h3>
-                <FaLaptopCode style={{marginRight: '8px', verticalAlign: 'middle', color: '#2563eb'}} />
-                Technical Skills
-              </h3>
-              <div className="skill-tags">
-                {technicalSkills.map((skill, index) => (
-                  <span key={index} className="skill-tag">
-                    <FaLaptopCode style={{marginRight: '6px', color: '#60a5fa', fontSize: '1em', verticalAlign: 'middle'}} />
-                    {skill}
-                  </span>
+
+        <div className="about-bio">
+          <p>
+            I'm a full-stack developer and solutions-oriented builder focused on creating
+            technology that improves how teams work and how customers make decisions. My
+            background blends software development, consultative sales, and military leadership,
+            giving me a practical, outcome-driven approach to problem-solving.
+          </p>
+          <p>
+            I enjoy building clear, useful products at the intersection of user experience,
+            business impact, and technical execution — and I'm currently focused on opportunities
+            where I can contribute across product, engineering, and customer-facing collaboration.
+          </p>
+        </div>
+
+        <div className="about-pillars">
+          {pillars.map((p, i) => (
+            <div
+              key={p.id}
+              className={`about-pillar about-pillar--${p.accent}`}
+              style={{ transitionDelay: `${0.2 + i * 0.15}s` }}
+            >
+              <div className="pillar-icon">{p.icon}</div>
+              <h3 className="pillar-label">{p.label}</h3>
+              <p className="pillar-pitch">{p.pitch}</p>
+              <div className="pillar-tags">
+                {p.skills.map((s, idx) => (
+                  <span key={idx} className="pillar-tag">{s}</span>
                 ))}
               </div>
             </div>
-            <div className="skill-category">
-              <h3>
-                <FaChartLine style={{marginRight: '8px', verticalAlign: 'middle', color: '#2563eb'}} />
-                Sales & Business
-              </h3>
-              <div className="skill-tags">
-                {businessSkills.map((skill, index) => (
-                  <span key={index} className="skill-tag">
-                    <FaChartLine style={{marginRight: '6px', color: '#60a5fa', fontSize: '1em', verticalAlign: 'middle'}} />
-                    {skill}
-                  </span>
-                ))}
-              </div>
-            </div>
-            <div className="skill-category">
-              <h3>
-                <FaMedal style={{marginRight: '8px', verticalAlign: 'middle', color: '#2563eb'}} />
-                Leadership
-              </h3>
-              <div className="skill-tags">
-                {leadershipSkills.map((skill, index) => (
-                  <span key={index} className="skill-tag">
-                    <FaMedal style={{marginRight: '6px', color: '#60a5fa', fontSize: '1em', verticalAlign: 'middle'}} />
-                    {skill}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </div>
+          ))}
         </div>
       </div>
     </section>

@@ -23,6 +23,7 @@
   --clr-surface-accent:  #eef3ff;   /* alias kept for component compatibility */
 
   /* Text */
+  --clr-heading:         #0f172a;
   --clr-text:            #1e293b;
   --clr-text-2:          #374151;
   --clr-text-muted:      #64748b;
@@ -44,6 +45,7 @@
   --clr-text:            #e2e8f0;
   --clr-text-2:          #cbd5e1;
   --clr-text-muted:      #94a3b8;
+  --clr-heading:         #f1f5f9;
   --clr-text-on-card:    #93c5fd;
   --clr-border:          #334155;
   --clr-border-accent:   #2d3f6e;

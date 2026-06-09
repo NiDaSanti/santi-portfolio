@@ -4,78 +4,125 @@ import './Projects.css';
 import { FaExternalLinkAlt, FaGithub, FaCode, FaCheckCircle, FaTools, FaProjectDiagram, FaGamepad } from 'react-icons/fa';
 import useScrollAnimation from '../utils/useScrollAnimation';
 
-const ProjectCard = ({ project }) => {
-  const [imgError, setImgError] = useState(false);
-
-  return (
-  <div className="project-card">
-    {imgError ? (
-      <div className="project-image-fallback">
-        <FaCode style={{ fontSize: '2.5rem', marginBottom: '0.5rem', opacity: 0.6 }} />
-        <span>{project.title}</span>
-      </div>
-    ) : (
-      <img
-        src={project.image}
-        alt={project.title}
-        className="project-image"
-        onError={() => setImgError(true)}
-      />
-    )}
-    <h3>
-      <FaCode style={{marginRight: '8px', verticalAlign: 'middle', color: '#2563eb'}} />
-      {project.title}
-    </h3>
-    <p>{project.description}</p>
-    <p><strong>Role:</strong> {project.role}</p>
-    <p><strong>Technologies:</strong> {project.technologies.map((tech, idx) => (
-      <span key={idx} className="tech-tag">
-        <FaTools style={{marginRight: '4px', color: '#60a5fa', fontSize: '1em', verticalAlign: 'middle'}} />
-        {tech}
-      </span>
-    ))}</p>
-    <p><strong>Status:</strong> <FaCheckCircle style={{marginRight: '4px', color: '#38bdf8', verticalAlign: 'middle'}} /> {project.status}</p>
-    <div className="project-links">
-      {project.link && <a href={project.link} target="_blank" rel="noopener noreferrer" className="project-link"><FaExternalLinkAlt style={{marginRight: '6px', verticalAlign: 'middle'}} />Live Site</a>}
-      {project.githubUrl && <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="project-link"><FaGithub style={{marginRight: '6px', verticalAlign: 'middle'}} />GitHub</a>}
-    </div>
-  </div>
-  );
-};
-
 const Projects = () => {
-  const [ref, isVisible] = useScrollAnimation();
+  const [activeId, setActiveId]         = useState(projectsData[0].id);
+  const [railImgErr, setRailImgErr]     = useState({});
+  const [panelImgErr, setPanelImgErr]   = useState(false);
+  const [ref, isVisible]                = useScrollAnimation();
 
+  const active       = projectsData.find(p => p.id === activeId);
   const professional = projectsData.filter(p => p.category === 'professional');
   const personal     = projectsData.filter(p => p.category === 'personal');
 
-  return(
+  const handleSelect = (id) => {
+    setActiveId(id);
+    setPanelImgErr(false);
+  };
+
+  const RailItem = ({ project }) => (
+    <button
+      className={`proj-rail-item proj-rail-item--${project.category}${activeId === project.id ? ' active' : ''}`}
+      onClick={() => handleSelect(project.id)}
+    >
+      {railImgErr[project.id] ? (
+        <div className="proj-rail-thumb-fallback">
+          {project.category === 'personal' ? <FaGamepad /> : <FaCode />}
+        </div>
+      ) : (
+        <img
+          src={project.image}
+          alt={project.title}
+          className="proj-rail-thumb"
+          onError={() => setRailImgErr(prev => ({ ...prev, [project.id]: true }))}
+        />
+      )}
+      <span className="proj-rail-title">{project.title}</span>
+    </button>
+  );
+
+  return (
     <section className={`projects-section${isVisible ? ' in-view' : ''}`} ref={ref} id="projects">
       <h2>
-        <FaProjectDiagram style={{marginRight: '10px', verticalAlign: 'middle', color: '#2563eb'}} />
+        <FaProjectDiagram style={{ marginRight: '10px', verticalAlign: 'middle', color: '#2563eb' }} />
         My Projects
       </h2>
 
-      <div className="projects-container">
-        {professional.map(project => (
-          <ProjectCard key={project.id} project={project} />
-        ))}
-      </div>
+      <div className="proj-layout">
+        {/* ── Left Rail ── */}
+        <nav className="proj-rail">
+          <div className="proj-rail-group">
+            <span className="proj-rail-label">Professional</span>
+            {professional.map(p => <RailItem key={p.id} project={p} />)}
+          </div>
+          <div className="proj-rail-group">
+            <span className="proj-rail-label">
+              <FaGamepad style={{ marginRight: '5px', verticalAlign: 'middle' }} />
+              Other
+            </span>
+            {personal.map(p => <RailItem key={p.id} project={p} />)}
+          </div>
+        </nav>
 
-      <div className="projects-divider">
-        <span>
-          <FaGamepad style={{marginRight: '8px', verticalAlign: 'middle'}} />
-          Other Projects
-        </span>
-      </div>
+        {/* ── Right Panel ── */}
+        <div className={`proj-panel proj-panel--${active.category}`} key={active.id}>
+          {panelImgErr ? (
+            <div className="proj-panel-img-fallback">
+              {active.category === 'personal' ? <FaGamepad /> : <FaCode />}
+              <span>{active.title}</span>
+            </div>
+          ) : (
+            <img
+              src={active.image}
+              alt={active.title}
+              className="proj-panel-img"
+              onError={() => setPanelImgErr(true)}
+            />
+          )}
 
-      <div className="projects-container projects-personal">
-        {personal.map(project => (
-          <ProjectCard key={project.id} project={project} />
-        ))}
+          <div className="proj-panel-body">
+            <div className="proj-panel-header">
+              <h3 className="proj-panel-title">{active.title}</h3>
+              <span className={`proj-status-badge proj-status-badge--${active.status}`}>
+                <FaCheckCircle style={{ marginRight: '4px' }} />
+                {active.status}
+              </span>
+            </div>
+
+            <p className="proj-panel-role">
+              <FaCode style={{ marginRight: '6px', verticalAlign: 'middle' }} />
+              {active.role}
+            </p>
+
+            <p className="proj-panel-description">{active.description}</p>
+
+            <div className="proj-tech-row">
+              {active.technologies.map((tech, i) => (
+                <span key={i} className="proj-tech-tag">
+                  <FaTools style={{ marginRight: '4px', fontSize: '0.75em' }} />
+                  {tech}
+                </span>
+              ))}
+            </div>
+
+            <div className="proj-panel-links">
+              {active.link && (
+                <a href={active.link} target="_blank" rel="noopener noreferrer" className="proj-link proj-link--primary">
+                  <FaExternalLinkAlt style={{ marginRight: '6px' }} />
+                  Live Site
+                </a>
+              )}
+              {active.githubUrl && (
+                <a href={active.githubUrl} target="_blank" rel="noopener noreferrer" className="proj-link proj-link--secondary">
+                  <FaGithub style={{ marginRight: '6px' }} />
+                  GitHub
+                </a>
+              )}
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );
-}
+};
 
-export default Projects
+export default Projects;
