@@ -1,124 +1,81 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import projectsData from '../utils/projectsData';
 import './Projects.css';
-import { FaExternalLinkAlt, FaGithub, FaCode, FaCheckCircle, FaTools, FaProjectDiagram, FaGamepad } from 'react-icons/fa';
+import { FaExternalLinkAlt, FaGithub } from 'react-icons/fa';
 import useScrollAnimation from '../utils/useScrollAnimation';
 
 const Projects = () => {
-  const [activeId, setActiveId]         = useState(projectsData[0].id);
-  const [railImgErr, setRailImgErr]     = useState({});
-  const [panelImgErr, setPanelImgErr]   = useState(false);
-  const [ref, isVisible]                = useScrollAnimation();
-
-  const active       = projectsData.find(p => p.id === activeId);
-  const professional = projectsData.filter(p => p.category === 'professional');
-  const personal     = projectsData.filter(p => p.category === 'personal');
-
-  const handleSelect = (id) => {
-    setActiveId(id);
-    setPanelImgErr(false);
-  };
-
-  const RailItem = ({ project }) => (
-    <button
-      className={`proj-rail-item proj-rail-item--${project.category}${activeId === project.id ? ' active' : ''}`}
-      onClick={() => handleSelect(project.id)}
-    >
-      {railImgErr[project.id] ? (
-        <div className="proj-rail-thumb-fallback">
-          {project.category === 'personal' ? <FaGamepad /> : <FaCode />}
-        </div>
-      ) : (
-        <img
-          src={project.image}
-          alt={project.title}
-          className="proj-rail-thumb"
-          onError={() => setRailImgErr(prev => ({ ...prev, [project.id]: true }))}
-        />
-      )}
-      <span className="proj-rail-title">{project.title}</span>
-    </button>
-  );
+  const [ref, isVisible] = useScrollAnimation();
+  const [imgErrors, setImgErrors] = useState({});
 
   return (
-    <section className={`projects-section${isVisible ? ' in-view' : ''}`} ref={ref} id="projects">
-      <h2>
-        <FaProjectDiagram style={{ marginRight: '10px', verticalAlign: 'middle', color: '#2563eb' }} />
-        My Projects
-      </h2>
+    <section
+      className={`projects animate-section${isVisible ? ' in-view' : ''}`}
+      ref={ref}
+      id="projects"
+    >
+      <div className="section-inner">
+        <p className="section-label">03 / Projects</p>
 
-      <div className="proj-layout">
-        {/* ── Left Rail ── */}
-        <nav className="proj-rail">
-          <div className="proj-rail-group">
-            <span className="proj-rail-label">Professional</span>
-            {professional.map(p => <RailItem key={p.id} project={p} />)}
-          </div>
-          <div className="proj-rail-group">
-            <span className="proj-rail-label">
-              <FaGamepad style={{ marginRight: '5px', verticalAlign: 'middle' }} />
-              Other
-            </span>
-            {personal.map(p => <RailItem key={p.id} project={p} />)}
-          </div>
-        </nav>
+        <div className="proj-list">
+          {projectsData.map((project, i) => (
+            <article
+              key={project.id}
+              className={`proj-card${i % 2 === 1 ? ' proj-card--flip' : ''}`}
+              style={{ transitionDelay: `${i * 0.1}s` }}
+            >
+              <div className="proj-img-wrap">
+                {imgErrors[project.id] ? (
+                  <div className="proj-img-fallback">
+                    <span>{project.title}</span>
+                  </div>
+                ) : (
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    className="proj-img"
+                    onError={() => setImgErrors(prev => ({ ...prev, [project.id]: true }))}
+                  />
+                )}
+              </div>
 
-        {/* ── Right Panel ── */}
-        <div className={`proj-panel proj-panel--${active.category}`} key={active.id}>
-          {panelImgErr ? (
-            <div className="proj-panel-img-fallback">
-              {active.category === 'personal' ? <FaGamepad /> : <FaCode />}
-              <span>{active.title}</span>
-            </div>
-          ) : (
-            <img
-              src={active.image}
-              alt={active.title}
-              className="proj-panel-img"
-              onError={() => setPanelImgErr(true)}
-            />
-          )}
-
-          <div className="proj-panel-body">
-            <div className="proj-panel-header">
-              <h3 className="proj-panel-title">{active.title}</h3>
-              <span className={`proj-status-badge proj-status-badge--${active.status}`}>
-                <FaCheckCircle style={{ marginRight: '4px' }} />
-                {active.status}
-              </span>
-            </div>
-
-            <p className="proj-panel-role">
-              <FaCode style={{ marginRight: '6px', verticalAlign: 'middle' }} />
-              {active.role}
-            </p>
-
-            <p className="proj-panel-description">{active.description}</p>
-
-            <div className="proj-tech-row">
-              {active.technologies.map((tech, i) => (
-                <span key={i} className="proj-tech-tag">
-                  <FaTools style={{ marginRight: '4px', fontSize: '0.75em' }} />
-                  {tech}
-                </span>
-              ))}
-            </div>
-
-            <div className="proj-panel-links">
-              {active.link && (
-                <a href={active.link} target="_blank" rel="noopener noreferrer" className="proj-link proj-link--primary">
-                  <FaExternalLinkAlt style={{ marginRight: '6px' }} />
-                  Live Site
-                </a>
-              )}
-              {active.githubUrl && (
-                <a href={active.githubUrl} target="_blank" rel="noopener noreferrer" className="proj-link proj-link--secondary">
-                  <FaGithub style={{ marginRight: '6px' }} />
-                  GitHub
-                </a>
-              )}
-            </div>
-          </div>
+              <div className="proj-content">
+                <div className="proj-meta">
+                  <span className="proj-category">{project.category}</span>
+                  <span className="proj-status">{project.status}</span>
+                </div>
+                <h3 className="proj-title">{project.title}</h3>
+                <p className="proj-desc">{project.description}</p>
+                <div className="proj-tags">
+                  {project.technologies.map(t => (
+                    <span key={t} className="proj-tag">{t}</span>
+                  ))}
+                </div>
+                <div className="proj-links">
+                  {project.link && (
+                    <a
+                      href={project.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="proj-link proj-link--primary"
+                    >
+                      Live Site <FaExternalLinkAlt style={{ marginLeft: '6px', fontSize: '0.75em' }} />
+                    </a>
+                  )}
+                  {project.githubUrl && (
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="proj-link proj-link--secondary"
+                    >
+                      <FaGithub style={{ marginRight: '6px' }} /> GitHub
+                    </a>
+                  )}
+                </div>
+              </div>
+            </article>
+          ))}
         </div>
       </div>
     </section>

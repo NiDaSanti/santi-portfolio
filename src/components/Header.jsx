@@ -1,85 +1,96 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import './Header.css';
-import { FaTimes, FaBars, FaCode, FaSun, FaMoon } from 'react-icons/fa';
+import { FaBars, FaTimes, FaSun, FaMoon } from 'react-icons/fa';
 import useTheme from '../utils/useTheme';
 
-const NAV_SECTIONS = ['hero', 'about', 'experience', 'projects', 'contact'];
+const NAV = [
+  { id: 'hero',       label: 'Home' },
+  { id: 'about',      label: 'About' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'projects',   label: 'Projects' },
+  { id: 'contact',    label: 'Contact' },
+];
 
 const Header = () => {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState('hero');
-  const [theme, toggleTheme] = useTheme();
+  const [scrolled,    setScrolled]    = useState(false);
+  const [menuOpen,    setMenuOpen]    = useState(false);
+  const [activeSection, setActive]   = useState('hero');
+  const [theme, toggleTheme]         = useTheme();
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
     const observers = [];
-
-    NAV_SECTIONS.forEach((id) => {
+    NAV.forEach(({ id }) => {
       const el = document.getElementById(id);
       if (!el) return;
-
-      const observer = new IntersectionObserver(
-        ([entry]) => {
-          if (entry.isIntersecting) {
-            setActiveSection(id);
-          }
-        },
+      const obs = new IntersectionObserver(
+        ([entry]) => { if (entry.isIntersecting) setActive(id); },
         { rootMargin: '-45% 0px -45% 0px', threshold: 0 }
       );
-
-      observer.observe(el);
-      observers.push(observer);
+      obs.observe(el);
+      observers.push(obs);
     });
-
-    return () => observers.forEach((o) => o.disconnect());
+    return () => observers.forEach(o => o.disconnect());
   }, []);
 
-  const navLink = (id, label, icon = null) => (
-    <a href={`#${id}`} className={activeSection === id ? 'active' : ''}>
-      {icon}{label}
-    </a>
-  );
-
-  const mobileNavLink = (id, label, icon = null) => (
-    <a href={`#${id}`} className={activeSection === id ? 'active' : ''} onClick={() => setMenuOpen(false)}>
-      {icon}{label}
-    </a>
-  );
-
-  return(
+  return (
     <>
-      <header id="header" className="header">
-        <div className="header-logo">
-          <FaCode style={{marginRight: '8px', color: '#2563eb', fontSize: '1.5em', verticalAlign: 'middle'}} />
-          Nicholas Santiago
-        </div>
-        <nav className="header-nav">
-          {navLink('hero', 'Home')}
-          {navLink('about', 'About')}
-          {navLink('experience', 'Experience')}
-          {navLink('projects', 'Projects')}
-          {navLink('contact', 'Contact', <FaSun style={{marginRight: '4px', color: '#ffd600', fontSize: '1em', verticalAlign: 'middle'}} />)}
-        </nav>
-        <button className="theme-toggle" onClick={toggleTheme} aria-label="Toggle dark mode">
-          {theme === 'dark' ? <FaSun /> : <FaMoon />}
-        </button>
-        <button
-          className="menu-toggle"
-          aria-label={menuOpen ? "Close menu" : "Open menu"}
-          onClick={() => setMenuOpen(!menuOpen)}>
-            {menuOpen ? <FaTimes /> : <FaBars />}
-        </button>
-        {menuOpen && (
-          <div className="mobile-nav">
-            {mobileNavLink('hero', 'Home')}
-            {mobileNavLink('about', 'About')}
-            {mobileNavLink('experience', 'Experience')}
-            {mobileNavLink('projects', 'Projects')}
-            {mobileNavLink('contact', 'Contact', <FaSun style={{marginRight: '4px', color: '#ffd600', fontSize: '1em', verticalAlign: 'middle'}} />)}
+      <header className={`header${scrolled ? ' header--scrolled' : ''}`}>
+        <div className="header-inner">
+          <a href="#hero" className="header-logo">NS</a>
+
+          <nav className="header-nav" aria-label="Site navigation">
+            {NAV.map(({ id, label }) => (
+              <a
+                key={id}
+                href={`#${id}`}
+                className={`header-link${activeSection === id ? ' header-link--active' : ''}`}
+              >
+                {label}
+              </a>
+            ))}
+          </nav>
+
+          <div className="header-actions">
+            <button
+              className="header-theme-btn"
+              onClick={toggleTheme}
+              aria-label="Toggle colour scheme"
+            >
+              {theme === 'dark' ? <FaSun /> : <FaMoon />}
+            </button>
+            <button
+              className="header-menu-btn"
+              onClick={() => setMenuOpen(o => !o)}
+              aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            >
+              {menuOpen ? <FaTimes /> : <FaBars />}
+            </button>
           </div>
-        )}
+        </div>
       </header>
+
+      {menuOpen && (
+        <nav className="mobile-nav" aria-label="Mobile navigation">
+          {NAV.map(({ id, label }) => (
+            <a
+              key={id}
+              href={`#${id}`}
+              className={`mobile-nav-link${activeSection === id ? ' mobile-nav-link--active' : ''}`}
+              onClick={() => setMenuOpen(false)}
+            >
+              {label}
+            </a>
+          ))}
+        </nav>
+      )}
     </>
-  )
-}
+  );
+};
 
 export default Header;
