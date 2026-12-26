@@ -11,7 +11,6 @@
 export const featuredProjects = [
   {
     id: 'groundwork',
-    draft: true,
     title: 'Groundwork',
     category: 'internal',
     year: '2026',
@@ -26,7 +25,6 @@ export const featuredProjects = [
   },
   {
     id: 'chosen-few',
-    draft: true,
     title: 'Chosen Few Outreach Ministries',
     category: 'client',
     year: '2026',
@@ -42,7 +40,6 @@ export const featuredProjects = [
   },
   {
     id: 'dream-a-build',
-    draft: true,
     title: 'Dream a Build',
     category: 'client',
     year: '2026',
@@ -60,7 +57,6 @@ export const featuredProjects = [
 export const moreProjects = [
   {
     id: 'buildertrend-helper',
-    draft: true,
     title: 'Buildertrend Entry Helper',
     description: 'Calculator that splits a homeowner’s progress payment among subcontractors, showing allocated and remaining amounts with percentages.',
     result: 'Version 1 finished November 2026.',
@@ -71,7 +67,6 @@ export const moreProjects = [
   },
   {
     id: 'meeting-bot',
-    draft: true,
     title: 'Production Meeting Bot',
     description: 'Automation that posts the production meeting link to the team’s Google Chat space, so nobody has to look for it.',
     result: 'Built July 2026.',
@@ -82,7 +77,6 @@ export const moreProjects = [
   },
   {
     id: 'lead-intake',
-    draft: true,
     title: 'Lead Intake Form',
     description: 'Intake form for sales reps covering contact details, property and project information, and Altadena fire recovery questions.',
     result: 'Built by August 2026.',
@@ -93,7 +87,6 @@ export const moreProjects = [
   },
   {
     id: 'hosting-migration',
-    draft: true,
     title: 'WordPress Hosting Migration',
     description: 'Moved a client’s WordPress site to a new hosting provider.',
     result: 'Completed November 2026.',

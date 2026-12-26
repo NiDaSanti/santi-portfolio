@@ -5,7 +5,6 @@
 const experienceData = [
   {
     id: 'vantage',
-    draft: true,
     company: 'Vantage Fields Solutions LLC',
     role: 'Owner',
     dates: '2026 – Present',
@@ -19,7 +18,6 @@ const experienceData = [
   },
   {
     id: 'legacy-west',
-    draft: true,
     company: 'Legacy West Development',
     role: 'Project Manager',
     dates: 'June 2026 – Present',

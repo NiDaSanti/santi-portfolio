@@ -25,8 +25,10 @@ test('filters the smaller projects', () => {
 test('keeps drafts off the published site', () => {
   render(<App />);
   expect(screen.queryByText(/^Draft:/)).not.toBeInTheDocument();
-  ['Groundwork', 'Lead Intake Form', 'Legacy West Development', 'Vantage Fields Solutions LLC', 'Chepe Demo and Trash Haul']
-    .forEach(name => expect(screen.queryByText(name)).not.toBeInTheDocument());
+  expect(screen.queryByText('Chepe Demo and Trash Haul')).not.toBeInTheDocument();
+  expect(screen.getByText('Groundwork')).toBeInTheDocument();
+  expect(screen.getByText('Legacy West Development')).toBeInTheDocument();
+  expect(screen.getByText('Vantage Fields Solutions LLC')).toBeInTheDocument();
 });
 
 test('offers separate hiring and project contact paths', () => {
