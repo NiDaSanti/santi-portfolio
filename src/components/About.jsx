@@ -1,72 +1,43 @@
 import './About.css';
-import useScrollAnimation from '../utils/useScrollAnimation';
 
-const pillars = [
+const strengths = [
   {
     id: 'dev',
-    label: 'Developer',
-    skills: ['React.js', 'Node.js', 'JavaScript', 'Express.js', 'Python', 'REST APIs', 'MongoDB', 'SQL'],
+    title: 'Developer',
+    text: 'I build web and mobile apps from the database to the screen, and I keep maintaining them once people depend on them.',
+    skills: 'JavaScript, React, React Native, Node.js, Express, Python, MongoDB, SQL, REST APIs, htmx, Google Apps Script, WordPress, CRM/API integration',
   },
   {
     id: 'sales',
-    label: 'Solutions Consultant',
-    skills: ['Solar Sales', 'Consultative Selling', 'CRM & Pipelines', 'Client Relations', 'Process Optimization'],
+    title: 'Sales',
+    text: 'I’ve sold solar face to face. That taught me to listen first, explain technical things plainly, and notice what slows a customer down.',
+    skills: 'Construction sales, consultative selling, pipeline management, Salesforce, HubSpot',
   },
   {
     id: 'leader',
-    label: 'Leader',
-    skills: ['Team Leadership', 'Operations Management', 'Mentorship', 'Strategic Planning', 'Training & Development'],
+    title: 'Marine Corps leadership',
+    text: 'I ran training, supply and recruiting in the Marine Corps, including planning for a company of 120+ Marines.',
+    skills: 'Operations, logistics, training, mentoring',
   },
 ];
 
-const About = () => {
-  const [ref, isVisible] = useScrollAnimation();
-
-  return (
-    <section
-      className={`about animate-section${isVisible ? ' in-view' : ''}`}
-      ref={ref}
-      id="about"
-    >
-      <div className="section-inner">
-        <p className="section-label">01 / About</p>
-
-        <div className="about-layout">
-          <div className="about-bio">
-            <h2 className="about-heading">
-              Building clear, useful products people actually use.
-            </h2>
-            <p>
-              I'm a full-stack developer and solutions-oriented builder focused
-              on creating technology that improves how teams work and how
-              customers make decisions. My background blends software
-              development, consultative sales, and military leadership — giving
-              me a practical, outcome-driven approach to problem-solving.
-            </p>
-            <p>
-              I enjoy building at the intersection of user experience, business
-              impact, and technical execution. Currently focused on
-              opportunities where I can contribute across product, engineering,
-              and customer-facing collaboration.
-            </p>
+const About = () => (
+  <section className="section" id="about">
+    <div className="section-inner about-layout">
+      <h2 className="section-heading">I’ve done the jobs my software is for.</h2>
+      <div className="about-list">
+        {strengths.map(s => (
+          <div key={s.id} className="about-item">
+            <h3>{s.title}</h3>
+            <div>
+              <p>{s.text}</p>
+              <p className="about-skills">{s.skills}</p>
+            </div>
           </div>
-
-          <div className="about-pillars">
-            {pillars.map(p => (
-              <div key={p.id} className="about-pillar">
-                <h3 className="about-pillar-label">{p.label}</h3>
-                <div className="about-pillar-tags">
-                  {p.skills.map(s => (
-                    <span key={s} className="about-tag">{s}</span>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
+        ))}
       </div>
-    </section>
-  );
-};
+    </div>
+  </section>
+);
 
 export default About;

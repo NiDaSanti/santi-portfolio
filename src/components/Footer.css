@@ -1,22 +1,7 @@
-.footer {
-  padding: 2rem 0;
-  border-top: 1px solid var(--border);
-}
+.footer { padding-block: 1.75rem; }
 
 .footer-inner {
   display: flex;
-  align-items: center;
   justify-content: space-between;
-}
-
-.footer-name {
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  color: var(--text-muted);
-}
-
-.footer-copy {
-  font-size: 0.78rem;
   color: var(--text-muted);
 }

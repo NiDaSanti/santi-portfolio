@@ -4,10 +4,9 @@ import { FaBars, FaTimes, FaSun, FaMoon } from 'react-icons/fa';
 import useTheme from '../utils/useTheme';
 
 const NAV = [
-  { id: 'hero',       label: 'Home' },
+  { id: 'projects',   label: 'Work' },
   { id: 'about',      label: 'About' },
   { id: 'experience', label: 'Experience' },
-  { id: 'projects',   label: 'Projects' },
   { id: 'contact',    label: 'Contact' },
 ];
 
@@ -25,7 +24,7 @@ const Header = () => {
 
   useEffect(() => {
     const observers = [];
-    NAV.forEach(({ id }) => {
+    ['hero', ...NAV.map(n => n.id)].forEach(id => {
       const el = document.getElementById(id);
       if (!el) return;
       const obs = new IntersectionObserver(
@@ -41,8 +40,8 @@ const Header = () => {
   return (
     <>
       <header className={`header${scrolled ? ' header--scrolled' : ''}`}>
-        <div className="header-inner">
-          <a href="#hero" className="header-logo">NS</a>
+        <div className="section-inner header-inner">
+          <a href="#hero" className="header-logo">Nicholas Santiago</a>
 
           <nav className="header-nav" aria-label="Site navigation">
             {NAV.map(({ id, label }) => (
@@ -67,6 +66,7 @@ const Header = () => {
             <button
               className="header-menu-btn"
               onClick={() => setMenuOpen(o => !o)}
+              aria-expanded={menuOpen}
               aria-label={menuOpen ? 'Close menu' : 'Open menu'}
             >
               {menuOpen ? <FaTimes /> : <FaBars />}

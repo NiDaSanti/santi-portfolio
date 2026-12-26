@@ -1,82 +1,142 @@
 import { useState } from 'react';
-import projectsData from '../utils/projectsData';
+import { featuredProjects, moreProjects } from '../utils/projectsData';
+import { visible } from '../utils/drafts';
 import './Projects.css';
-import { FaExternalLinkAlt, FaGithub } from 'react-icons/fa';
-import useScrollAnimation from '../utils/useScrollAnimation';
 
-const Projects = () => {
-  const [ref, isVisible] = useScrollAnimation();
-  const [imgErrors, setImgErrors] = useState({});
+const FILTERS = [
+  { id: 'all', label: 'All' },
+  { id: 'professional', label: 'For work' },
+  { id: 'personal', label: 'Personal' },
+];
 
+const CATEGORY_LABELS = {
+  client: 'Client work',
+  internal: 'Internal tool',
+};
+
+const STORY = [
+  { key: 'before', label: 'Problem' },
+  { key: 'built', label: 'What I built' },
+  { key: 'decision', label: 'Key decision' },
+  { key: 'after', label: 'Result' },
+];
+
+const ProjectMeta = ({ project }) => {
+  const parts = [CATEGORY_LABELS[project.category], project.year].filter(Boolean);
   return (
-    <section
-      className={`projects animate-section${isVisible ? ' in-view' : ''}`}
-      ref={ref}
-      id="projects"
-    >
-      <div className="section-inner">
-        <p className="section-label">03 / Projects</p>
+    <>
+      {parts.length > 0 && <p className="proj-meta">{parts.join(', ')}</p>}
+      {project.builtThrough && <p className="proj-meta">Built through {project.builtThrough}</p>}
+    </>
+  );
+};
 
-        <div className="proj-list">
-          {projectsData.map((project, i) => (
-            <article
-              key={project.id}
-              className={`proj-card${i % 2 === 1 ? ' proj-card--flip' : ''}`}
-              style={{ transitionDelay: `${i * 0.1}s` }}
-            >
-              <div className="proj-img-wrap">
-                {imgErrors[project.id] ? (
-                  <div className="proj-img-fallback">
-                    <span>{project.title}</span>
-                  </div>
-                ) : (
-                  <img
-                    src={project.image}
-                    alt={project.title}
-                    className="proj-img"
-                    onError={() => setImgErrors(prev => ({ ...prev, [project.id]: true }))}
-                  />
-                )}
-              </div>
+const DraftBadge = ({ project }) => (
+  project.draft && <p className="draft-badge">Draft: hidden on the live site</p>
+);
 
-              <div className="proj-content">
-                <div className="proj-meta">
-                  <span className="proj-category">{project.category}</span>
-                  <span className="proj-status">{project.status}</span>
-                </div>
-                <h3 className="proj-title">{project.title}</h3>
-                <p className="proj-desc">{project.description}</p>
-                <div className="proj-tags">
-                  {project.technologies.map(t => (
-                    <span key={t} className="proj-tag">{t}</span>
-                  ))}
-                </div>
-                <div className="proj-links">
-                  {project.link && (
-                    <a
-                      href={project.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="proj-link proj-link--primary"
-                    >
-                      Live Site <FaExternalLinkAlt style={{ marginLeft: '6px', fontSize: '0.75em' }} />
-                    </a>
-                  )}
-                  {project.githubUrl && (
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="proj-link proj-link--secondary"
-                    >
-                      <FaGithub style={{ marginRight: '6px' }} /> GitHub
-                    </a>
-                  )}
-                </div>
-              </div>
-            </article>
+const TechList = ({ items }) => (
+  items.length > 0 && <p className="proj-tech">{items.join(', ')}</p>
+);
+
+const FeaturedProject = ({ project }) => (
+  <article className="feature">
+    <div className="feature-head">
+      <h3 className="feature-title">{project.title}</h3>
+      <ProjectMeta project={project} />
+      <DraftBadge project={project} />
+      {project.summary && <p className="feature-summary">{project.summary}</p>}
+      <TechList items={project.technologies} />
+      {project.link && (
+        <a href={project.link} target="_blank" rel="noopener noreferrer" className="text-link">
+          Visit {project.title}
+        </a>
+      )}
+    </div>
+
+    <div className="feature-body">
+      {project.screenshots.length > 0 && (
+        <div className="feature-shots">
+          {project.screenshots.map(shot => (
+            <img key={shot.src} src={shot.src} alt={shot.alt} loading="lazy" />
           ))}
         </div>
+      )}
+      <dl className="feature-story">
+        {STORY.filter(({ key }) => project[key]).map(({ key, label }) => (
+          <div key={key}>
+            <dt>{label}</dt>
+            <dd>{project[key]}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </article>
+);
+
+const ProjectCard = ({ project }) => {
+  const content = (
+    <>
+      {project.image && <img src={project.image} alt="" className="proj-img" loading="lazy" />}
+      <h3 className="proj-title">{project.title}</h3>
+      <ProjectMeta project={project} />
+      <DraftBadge project={project} />
+      <p className="proj-desc">{project.description}</p>
+      {project.result && <p className="proj-result">{project.result}</p>}
+      <TechList items={project.technologies} />
+    </>
+  );
+
+  return project.link ? (
+    <a href={project.link} target="_blank" rel="noopener noreferrer" className="proj-card">
+      {content}
+    </a>
+  ) : (
+    <div className="proj-card">{content}</div>
+  );
+};
+
+const Projects = () => {
+  const [filter, setFilter] = useState('all');
+  const featured = visible(featuredProjects);
+  const shown = visible(moreProjects).filter(p => (
+    filter === 'all' || (filter === 'personal') === (p.category === 'personal')
+  ));
+
+  return (
+    <section className="section" id="projects">
+      <div className="section-inner">
+        {featured.length > 0 && (
+          <div className="featured">
+            <h2 className="section-heading">Featured projects</h2>
+            {featured.map(p => <FeaturedProject key={p.id} project={p} />)}
+          </div>
+        )}
+
+        <div className="more-head">
+          <h2 className="section-heading">{featured.length > 0 ? 'More projects' : 'Projects'}</h2>
+          <div className="filters" role="group" aria-label="Filter projects">
+            {FILTERS.map(({ id, label }) => (
+              <button
+                key={id}
+                type="button"
+                className="filter"
+                aria-pressed={filter === id}
+                onClick={() => setFilter(id)}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <ul className="proj-grid">
+          {shown.map(project => (
+            <li key={project.id}>
+              <ProjectCard project={project} />
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

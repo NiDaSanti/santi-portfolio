@@ -1,52 +1,142 @@
-const projectsData = [
+/*
+ * Entries with `draft: true` are displayed only when running `npm start`.
+ * The live site does not display them, but their text still ships in the JS
+ * bundle, so keep confidential client details out. Delete the `draft` line to
+ * publish an entry.
+ *
+ * category: 'client' | 'internal' | 'professional' | 'personal'
+ * Optional: year, builtThrough, link, image, result (more projects) and any of
+ * before, built, decision, after (featured projects). Empty ones are not shown.
+ */
+export const featuredProjects = [
   {
-    id: 1,
+    id: 'groundwork',
+    draft: true,
+    title: 'Groundwork',
+    category: 'internal',
+    year: '2026',
+    summary: 'Email automation system that schedules outreach and follow-ups to leads in a construction company’s CRM.',
+    before: 'Leads who didn’t respond needed consistent follow-up, and I wanted direct control over timing and daily sending limits.',
+    built: 'Scheduled email sequences, automatic enrollment of CRM leads, daily send limits, duplicate detection, and a separate sequence for Altadena homeowners.',
+    decision: 'Built it on Apps Script instead of using the CRM’s native workflows, so I control the sending rules. Duplicates are matched by email address only.',
+    after: 'Live since October 2026.',
+    technologies: ['Google Apps Script', 'JavaScript', 'Gmail', 'Close CRM API'],
+    screenshots: [],
+    link: null,
+  },
+  {
+    id: 'chosen-few',
+    draft: true,
+    title: 'Chosen Few Outreach Ministries',
+    category: 'client',
+    year: '2026',
+    builtThrough: 'Vantage Fields Solutions LLC',
+    summary: 'Full website rebuild for a faith-based nonprofit, delivered pro bono through my company, Vantage Fields Solutions LLC.',
+    before: 'The website builder limited design and growth, and the site needed to be ready for grants and fundraising.',
+    built: 'Audited the old site, wireframed a new structure, and rebuilt it as a custom site with a public prayer wall.',
+    decision: 'Used server-rendered pages with htmx to add interactivity without a heavy front-end framework.',
+    after: 'Live in production since December 2026.',
+    technologies: ['Node.js', 'htmx', 'Bootstrap'],
+    screenshots: [],
+    link: 'https://chosenfewoutreachministries.com',
+  },
+  {
+    id: 'dream-a-build',
+    draft: true,
+    title: 'Dream a Build',
+    category: 'client',
+    year: '2026',
+    builtThrough: 'Vantage Fields Solutions LLC',
+    summary: 'Website update for a Southern California contractor referral company, delivered through my company, Vantage Fields Solutions LLC.',
+    before: 'The existing site needed real project images, a working contact form and better search visibility.',
+    built: 'Updated the project gallery, page content, contact form and SEO on the client’s existing WordPress site.',
+    after: 'Update live since December 2026.',
+    technologies: ['WordPress', 'Rank Math SEO'],
+    screenshots: [],
+    link: 'https://www.dreamabuild.com',
+  },
+];
+
+export const moreProjects = [
+  {
+    id: 'buildertrend-helper',
+    draft: true,
+    title: 'Buildertrend Entry Helper',
+    description: 'Calculator that splits a homeowner’s progress payment among subcontractors, showing allocated and remaining amounts with percentages.',
+    result: 'Version 1 finished November 2026.',
+    technologies: [],
+    category: 'internal',
+    year: '2026',
+    link: null,
+  },
+  {
+    id: 'meeting-bot',
+    draft: true,
+    title: 'Production Meeting Bot',
+    description: 'Automation that posts the production meeting link to the team’s Google Chat space, so nobody has to look for it.',
+    result: 'Built July 2026.',
+    technologies: ['Google Apps Script', 'Google Chat'],
+    category: 'internal',
+    year: '2026',
+    link: null,
+  },
+  {
+    id: 'lead-intake',
+    draft: true,
+    title: 'Lead Intake Form',
+    description: 'Intake form for sales reps covering contact details, property and project information, and Altadena fire recovery questions.',
+    result: 'Built by August 2026.',
+    technologies: [],
+    category: 'internal',
+    year: '2026',
+    link: null,
+  },
+  {
+    id: 'hosting-migration',
+    draft: true,
+    title: 'WordPress Hosting Migration',
+    description: 'Moved a client’s WordPress site to a new hosting provider.',
+    result: 'Completed November 2026.',
+    technologies: ['WordPress'],
+    category: 'client',
+    year: '2026',
+    builtThrough: 'Vantage Fields Solutions LLC',
+    link: null,
+  },
+  {
+    id: 'install-tracker',
     title: "Solar Installation Tracker",
     description: "Built to manage my own sales pipeline at Sunrun — tracks active installs, client status, follow-up schedules, and route history. Turned manual spreadsheet chaos into a real-time web dashboard that helps me stay organized and close more deals.",
-    role: "Fullstack Developer",
-    technologies: ["React", "Node.js", "Express"],
-    status: "live",
-    category: "professional",
-    link: "https://install-tracker.onrender.com/",
-    githubUrl: null,
-    image: "/intall-tracker.png"
+    technologies: ['React', 'Node.js', 'Express'],
+    category: 'professional',
+    link: 'https://install-tracker.onrender.com/',
+    image: '/intall-tracker.jpg',
   },
   {
-    id: 2,
+    id: 'billing-calculator',
     title: "SCE and LADWP billing calculator",
     description: "A practical tool for my sales consultations — estimates electricity bills for homeowners based on their actual utility provider (Southern California Edison or LADWP). Helps customers visualize savings before they commit to solar, making the value proposition crystal clear.",
-    role: "Fullstack Developer",
-    technologies: ["React"],
-    status: "live",
-    category: "professional",
-    link: "https://energyrateescalator.netlify.app/?utility=sce",
-    githubUrl: null,
-    image: "/energy-calculator.png"
+    technologies: ['React'],
+    category: 'professional',
+    link: 'https://energyrateescalator.netlify.app/?utility=sce',
+    image: '/energy-calculator.jpg',
   },
   {
-    id: 3,
+    id: 'objection-trainer',
     title: "Solar Objection Trainer",
     description: "A sales enablement tool I built to help solar reps practice overcoming common objections. Uses scenario-based training to build confidence in handling pushback around cost, timing, and financing — exactly the conversations that kill deals if you're not ready.",
-    role: "Fullstack Developer",
-    technologies: ["HTMX", "Node.js", "Express"],
-    status: "live",
-    category: "professional",
-    link: "https://nepq-trainer.onrender.com/",
-    githubUrl: null,
-    image: "/objection-handler.png"
+    technologies: ['HTMX', 'Node.js', 'Express'],
+    category: 'professional',
+    link: 'https://nepq-trainer.onrender.com/',
+    image: '/objection-handler.jpg',
   },
   {
-    id: 4,
+    id: 'rpg-life',
     title: "RPG Life Stat Tracker",
     description: "A fun personal project — track and visualize your real-life stats as if you were in an RPG. Categories include health, wealth, skills, and more.",
-    role: "Frontend Developer",
-    technologies: ["HTML", "CSS", "JavaScript"],
-    status: "live",
-    category: "personal",
-    link: "https://rpgstat.netlify.app/life.html",
-    githubUrl: null,
-    image: "/life-rpg.png"
-  }
-]
-
-export default projectsData;
+    technologies: ['HTML', 'CSS', 'JavaScript'],
+    category: 'personal',
+    link: 'https://rpgstat.netlify.app/life.html',
+    image: '/life-rpg.jpg',
+  },
+];

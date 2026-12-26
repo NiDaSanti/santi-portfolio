@@ -3,12 +3,12 @@
   bottom: 2rem;
   right: 2rem;
   z-index: 999;
-  width: 40px;
-  height: 40px;
-  border-radius: 3px;
-  background: var(--bg-2);
+  width: 44px;
+  height: 44px;
+  border-radius: 6px;
+  background: var(--bg-raised);
   color: var(--text-muted);
-  border: 1px solid var(--border-mid);
+  border: 1px solid var(--line);
   cursor: pointer;
   display: flex;
   align-items: center;
